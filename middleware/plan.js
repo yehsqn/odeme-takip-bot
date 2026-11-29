@@ -1,6 +1,6 @@
 const { db } = require('../db/turso');
 
-const FREE_PAYMENTS = 5;
+const FREE_PAYMENTS = Infinity; // ödeme kaydı ücretsiz planda sınırsız (2026-11-29)
 
 // Ücretsiz plan yapay zekâ hakları. premiumMax tanımlı özellikte PRO ve deneme kullanıcılarına
 // günlük adil kullanım sınırı uygulanır; diğerlerinde PRO sınırsızdır.
