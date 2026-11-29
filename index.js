@@ -101,6 +101,12 @@ const authLimiter = rateLimit({
   legacyHeaders: false,
 });
 
+// E-posta şablonlarındaki logo (e-posta istemcileri SVG göstermez, PNG gerekir)
+app.get('/email/logo.png', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=604800');
+  res.sendFile(path.join(__dirname, 'assets', 'email-logo.png'));
+});
+
 // Kök karşılama ve Uyanık tutma (Keep-Alive / Cron) rotası
 app.get('/', (req, res) => {
   res.json({
